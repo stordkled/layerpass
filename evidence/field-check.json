@@ -1,0 +1,33 @@
+{
+  "title": "Public Fiber Testnet route preflight | separate from LayerPass",
+  "source": "https://www.fiber.world/docs/build/multi-hop-invoice",
+  "method": "Manual observations in the live official two-profile UI; no receipt is imported into this app.",
+  "observed_at_jst": "2026-12-14T23:30:44+09:00",
+  "currency": "Fibt",
+  "amount_shannons": 100000000,
+  "fee_shannons": 500000,
+  "payment_hash": "0x7e9985cbe0995ab82a23085c93e8392af7149c6c51f35c9bda67ec9e9c2e240a",
+  "type": "Off-chain Fiber payment hash, NOT a CKB transaction hash or standalone proof of settlement.",
+  "route": "Sender A → Bottle B → Receiver C",
+  "sender": {
+    "testnet_address": "ckt1qzda…qqgcjff",
+    "channel_status": "CHANNEL_READY",
+    "payment_status": "Success"
+  },
+  "receiver": {
+    "testnet_address": "ckt1qzda…cd0p7je",
+    "channel_status": "CHANNEL_READY",
+    "invoice_status": "Paid"
+  },
+  "qualification": "The official site showed both terminal statuses. These are test units with no commercial value. The statement is not independent proof of settlement. The preflight did not run through this reservation system. No application receipt, operating revenue or device control is represented.",
+  "invoice_parse": {
+    "method": "A separate unconnected fnn v0.10.1 parsed the signed invoice from the official browser test and matched network, hash and amount. This checks invoice identity, not payment status. The encoded invoice is excluded.",
+    "invoice_sha256": "0c657c937054ff50c7498c18059676ae0b61ef939288bc08408f4ae41ef5b22e",
+    "creation_utc": "2026-12-14T14:30:26.200000+00:00",
+    "amount_shannons": 100000000,
+    "signed": true,
+    "network": "Fibt",
+    "payment_hash": "0x7e9985cbe0995ab82a23085c93e8392af7149c6c51f35c9bda67ec9e9c2e240a",
+    "expiry_seconds": 3600
+  }
+}

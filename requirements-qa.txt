@@ -1,0 +1,4 @@
+# Optional browser QA only. App and unit tests need no pip install.
+playwright==1.62.0
+Pillow==13.0.0
+zxing-cpp==2.3.0

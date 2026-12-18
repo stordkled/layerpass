@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>LayerPass · A live Fiber reservation on Pudge</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="watch">
+  <header class="mast wrap">
+    <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+    <path fill="#183a32" d="M17 1 33 9 17 17 1 9Z"/>
+    <path fill="#338469" d="M1 13 17 21 33 13V18L17 26 1 18Z"/>
+    <path fill="#183a32" d="M1 21 17 29 33 21V26L17 34 1 26Z"/></svg>LayerPass</div>
+    <a href="./index.html">← Try the simulator</a>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">CKB Fiber · Pudge Testnet · 15 Dec 2026 JST</p>
+    <h1>Two makers. One slot.</h1>
+    <p class="intro">Follow one test payment from a contested printer reservation to a single desk check-in.</p>
+    <video id="film" playsinline controls preload="metadata" width="1920" height="1080" aria-label="LayerPass merchant checkout on Pudge" aria-describedby="notes">
+      <source src="./LayerPass.mp4" type="video/mp4">
+      <track kind="captions" label="English" src="./LayerPass.en.vtt" srclang="en">
+      <track kind="subtitles" label="日本語" src="./LayerPass.ja.vtt" srclang="ja">
+      Download the recording below.
+    </video>
+    <section class="fileRow" aria-label="Recording and captions">
+      <span>01:30 · 1080p · English on screen</span>
+      <div><a download href="./LayerPass.mp4">MP4</a> <a download href="./LayerPass.en.vtt">English VTT</a> <a download href="./LayerPass.ja.vtt" lang="ja">日本語 VTT</a></div>
+    </section>
+    <div class="proofLine" id="notes">
+      <article><small>ONE PAYMENT</small><strong>1 test CKB</strong><p>The merchant issued the invoice. A separate test payer paid it. The app checked the merchant’s receiver.</p></article>
+      <article><small>RECEIVER OBSERVATION</small><strong>277 ms</strong><p>One direct, funded channel. Sender RPC submission to observing Paid, excluding setup and the UI.</p></article>
+      <article><small>DESK ADMISSION</small><strong>One use</strong><p>Too early: refused. Inside the slot: accepted. Reuse: refused. No printer commands.</p></article>
+    </div>
+    <p class="fine">Both test nodes were controlled for this run. The film is edited for time; it is not a speed benchmark. The interactive simulator is a separate, non-payable example.</p>
+    <section class="transcripts" aria-label="Transcripts">
+      <details id="script-en"><summary>English transcript</summary><ol><li><time datetime="PT0S">00:00</time><span>A maker needs a few minutes to check the first layer.</span></li>
+<li><time datetime="PT5S">00:05</time><span>Two people want the same printer. Who gets the slot?</span></li>
+<li><time datetime="PT10S">00:10</time><span>LayerPass turns a ten-minute booking into a single-use desk pass.</span></li>
+<li><time datetime="PT15S">00:15</time><span>Two separate browsers request the same 02:10 slot.</span></li>
+<li><time datetime="PT20S">00:20</time><span>A gets the hold. B is blocked before any payment.</span></li>
+<li><time datetime="PT25S">00:25</time><span>The lab issues a Fiber invoice for one test CKB.</span></li>
+<li><time datetime="PT30S">00:30</time><span>We decoded the QR and matched it to the copied invoice.</span></li>
+<li><time datetime="PT35S">00:35</time><span>A separate Fiber client pays once. The merchant never sends funds.</span></li>
+<li><time datetime="PT40S">00:40</time><span>We observed Paid 277 ms after the request on this direct route.</span></li>
+<li><time datetime="PT45S">00:45</time><span>The app checks its own invoice before issuing the pass.</span></li>
+<li><time datetime="PT50S">00:50</time><span>The booking, receipt and single-use pass all match the same slot.</span></li>
+<li><time datetime="PT55S">00:55</time><span>The lab received one test CKB. This route charged no routing fee.</span></li>
+<li><time datetime="PT60S">01:00</time><span>The pass is paid, but an early check-in is refused.</span></li>
+<li><time datetime="PT65S">01:05</time><span>We waited for 02:10 JST. The waiting time is cut here.</span></li>
+<li><time datetime="PT70S">01:10</time><span>At 02:10 the desk accepts the original pass.</span></li>
+<li><time datetime="PT75S">01:15</time><span>A second try with that same pass is denied.</span></li>
+<li><time datetime="PT80S">01:20</time><span>One booking. One admission. Staff remain in control of the printer.</span></li>
+<li><time datetime="PT85S">01:25</time><span>Try the simulator or inspect the recorded run in the project files.</span></li></ol></details>
+      <details id="script-ja" lang="ja"><summary>日本語の字幕を読む</summary><ol><li><time datetime="PT0S">00:00</time><span>最初の層を確認するために、少しだけプリンターを使いたい。</span></li>
+<li><time datetime="PT5S">00:05</time><span>同じ時間を希望する二人。どちらが使える？</span></li>
+<li><time datetime="PT10S">00:10</time><span>LayerPassは10分の予約を、受付で一度だけ使えるパスに変えます。</span></li>
+<li><time datetime="PT15S">00:15</time><span>別々のブラウザから、同じ02:10の枠を同時に予約。</span></li>
+<li><time datetime="PT20S">00:20</time><span>Aが仮押さえ。Bは支払う前に競合を知らされます。</span></li>
+<li><time datetime="PT25S">00:25</time><span>施設が1テストCKBのFiber請求書を発行します。</span></li>
+<li><time datetime="PT30S">00:30</time><span>QRの読み取り結果とコピーした請求書が完全に一致しました。</span></li>
+<li><time datetime="PT35S">00:35</time><span>外部のFiberクライアントから1回だけ支払い。店舗アプリは受取専用です。</span></li>
+<li><time datetime="PT40S">00:40</time><span>今回の直接経路では、送信要求から277ミリ秒後にPaidを確認しました。</span></li>
+<li><time datetime="PT45S">00:45</time><span>アプリは自分が発行した請求書の入金を確認してからパスを発行します。</span></li>
+<li><time datetime="PT50S">00:50</time><span>予約・受取記録・一度限りのパスはすべて同じ時間枠に対応します。</span></li>
+<li><time datetime="PT55S">00:55</time><span>施設側の受取は1テストCKB。この経路でのルーティング手数料はゼロでした。</span></li>
+<li><time datetime="PT60S">01:00</time><span>支払い済みでも、開始前には入場できません。</span></li>
+<li><time datetime="PT65S">01:05</time><span>実際の開始時刻、午前2時10分まで待ちました。待ち時間は省略しています。</span></li>
+<li><time datetime="PT70S">01:10</time><span>午前2時10分、同じパスを受付が承認しました。</span></li>
+<li><time datetime="PT75S">01:15</time><span>同じパスで直後に再度試すと、受付は拒否しました。</span></li>
+<li><time datetime="PT80S">01:20</time><span>予約は1件、入場も1回。プリンターはスタッフが管理します。</span></li>
+<li><time datetime="PT85S">01:25</time><span>シミュレーターと実測記録はプロジェクトのリンクから確認できます。</span></li></ol></details>
+    </section>
+  </main>
+</body>
+</html>

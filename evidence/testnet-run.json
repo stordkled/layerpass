@@ -1,0 +1,176 @@
+{
+  "format": "layerpass.merchant.run.v3",
+  "scope": "Public Pudge, 15 December 2026 JST. The local merchant app created one fixed test invoice. A separate, operator-controlled FNN process paid once over an existing direct channel. Both processes ran on one host. No third-party wallet or printer control.",
+  "method": [
+    "Two isolated Chromium profiles chose the same slot. Playwright released their original reservation POSTs together; the app returned 200 and 409 slot_taken.",
+    "A separate payer parsed the signed Fibt invoice. The served QR image decoded via ZXing, the browser clipboard and the issued text matched byte-for-byte. The QR center, invoice text and pass were masked for capture.",
+    "Only the merchant receiver’s get_invoice Paid result authorizes a pass. The separate payer audit was observational. One non-settling route check preceded the sole real submission.",
+    "Measurements start at the local payer request. Monotonic elapsed milliseconds identify the initial RPC acknowledgement and first observations by the test observer, not a guaranteed settlement, confirmation or browser-display time.",
+    "The ledger has one-second timestamps. The booked observation is a subsequent read of the existing row. Its actual transition was recorded in the ledger at 02:05:30 JST.",
+    "After the recording mask hid the pass from rendered-text inspection, the local test harness piped the same isolated test pass privately into the operator CLI. No other customer record, browser credentials or clock edits were used.",
+    "The desk frame shows captured CLI output with timestamps and exit codes. Input and reservation locator are omitted. The operator actions used the original application and database; no new invoice or payment was produced.",
+    "These are locally captured observations. The separate public on-chain funding transaction does not prove off-chain payment."
+  ],
+  "events": [
+    {
+      "step": "preflight",
+      "at_jst": "2026-12-15T02:05:18.744+09:00",
+      "network": "CKB public testnet / Pudge",
+      "genesis": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+      "tip": 23386520,
+      "channel_funding_tx": "0x9770a589ec162430e8acddc2388215ed881ad3e1d7e771f265d46829294c6b1c",
+      "block_number": 23385644,
+      "block_hash": "0xe5756d920579e57aa7f088dc6b0de92362dec74fe6e484bbb64f9a1aabb6307c",
+      "status": "committed",
+      "output_index": 0,
+      "capacity_shannons": 70000000000,
+      "sender_liquid_shannons": 39900000000,
+      "receiver_liquid_shannons": 10100000000,
+      "version": "0.10.1",
+      "sender_node_fingerprint": "5fe3595321ee72e15b8ff06155a1daab137aad54fee6506cfbdc9df379ecb084",
+      "receiver_node_fingerprint": "219b331fd54de6b9a7197f52787e7993d1fd46ce27a1a3b1e79f98f43196aaed",
+      "direct": true,
+      "channel": "ChannelReady",
+      "verified_at_jst": "2026-12-15T02:05:18.670+09:00"
+    },
+    {
+      "step": "slot_race",
+      "at_jst": "2026-12-15T02:05:23.320+09:00",
+      "browser": "Chromium 158.0.8127.0",
+      "contexts": 2,
+      "independent": true,
+      "slot_start_jst": "2026-12-15T02:10:00.000+09:00",
+      "slot_end_jst": "2026-12-15T02:20:00.000+09:00",
+      "held": "A",
+      "held_status": 200,
+      "denied": "B",
+      "denied_http": 409,
+      "denied_reason": "slot_taken"
+    },
+    {
+      "step": "receiver_open",
+      "at_jst": "2026-12-15T02:05:24.096+09:00",
+      "at_issue_jst": "2026-12-15T02:05:23.225+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "invoice_sha256": "4bcc95cd28004211f6e798f058f748535c08dc531088a8fb4802d50b0b8f12a7",
+      "currency": "Fibt",
+      "amount_shannons": 100000000,
+      "ttl_s": 180,
+      "qr_sha256": "4bcc95cd28004211f6e798f058f748535c08dc531088a8fb4802d50b0b8f12a7",
+      "payer_parsed": true,
+      "receiver_invoice": "Open"
+    },
+    {
+      "step": "copy_read",
+      "at_jst": "2026-12-15T02:05:26.215+09:00",
+      "clipboard_sha256": "4bcc95cd28004211f6e798f058f748535c08dc531088a8fb4802d50b0b8f12a7",
+      "source": "Chromium clipboard",
+      "qr_source": "served PNG decoded by ZXing",
+      "qr_masked_publicly": true
+    },
+    {
+      "step": "route_check",
+      "at_jst": "2026-12-15T02:05:29.764+09:00",
+      "dry_run": true,
+      "fee_shannons": 0
+    },
+    {
+      "step": "payment_submit",
+      "at_jst": "2026-12-15T02:05:29.778+09:00",
+      "submitted_at_jst": "2026-12-15T02:05:29.772+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "ack_observed_ms": 6,
+      "attempts": 1
+    },
+    {
+      "step": "external_audit",
+      "at_jst": "2026-12-15T02:05:29.914+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "payer_status": "Success",
+      "routing_fee_shannons": 0,
+      "ms_from_submit": 142
+    },
+    {
+      "step": "receiver_paid",
+      "at_jst": "2026-12-15T02:05:30.049+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "receiver_invoice": "Paid",
+      "ms_from_submit": 277
+    },
+    {
+      "step": "balances",
+      "at_jst": "2026-12-15T02:05:30.053+09:00",
+      "sender_liquid_shannons": 39800000000,
+      "receiver_liquid_shannons": 10200000000
+    },
+    {
+      "step": "booked",
+      "at_jst": "2026-12-15T02:06:44.799+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "ledger": [
+        {
+          "at_jst": "2026-12-15T02:05:23.000+09:00",
+          "state": "ISSUING"
+        },
+        {
+          "at_jst": "2026-12-15T02:05:23.000+09:00",
+          "state": "OPEN"
+        },
+        {
+          "at_jst": "2026-12-15T02:05:30.000+09:00",
+          "state": "BOOKED"
+        }
+      ],
+      "ticket_count": 1,
+      "verified_by": "Isolated merchant ledger and recorded customer UI; BOOKED timestamp in ledger has one-second precision."
+    },
+    {
+      "step": "desk_early",
+      "at_jst": "2026-12-15T02:06:45.102+09:00",
+      "cli": "NOT ADMITTED: outside_window",
+      "observed_at_jst": "2026-12-15T02:06:45.102+09:00"
+    },
+    {
+      "step": "desk_intake",
+      "at_jst": "2026-12-15T02:10:00.742+09:00",
+      "first_at_jst": "2026-12-15T02:10:00.593+09:00",
+      "first": "ADMITTED in merchant ledger only; P1 at 2026-12-15 02:10 JST. No machine command sent.",
+      "second_at_jst": "2026-12-15T02:10:00.741+09:00",
+      "second": "NOT ADMITTED: invalid_pass",
+      "same_pass": true,
+      "device_command": false
+    },
+    {
+      "step": "used",
+      "at_jst": "2026-12-15T02:10:00.857+09:00",
+      "payment_hash": "0xeeec6f430acefba8f17f82a148151a81d455e615ba759067de8bf1e22f1d47e8",
+      "ledger": [
+        {
+          "at_jst": "2026-12-15T02:05:23.000+09:00",
+          "state": "ISSUING"
+        },
+        {
+          "at_jst": "2026-12-15T02:05:23.000+09:00",
+          "state": "OPEN"
+        },
+        {
+          "at_jst": "2026-12-15T02:05:30.000+09:00",
+          "state": "BOOKED"
+        },
+        {
+          "at_jst": "2026-12-15T02:10:00.000+09:00",
+          "state": "USED"
+        }
+      ],
+      "booked_events": 1,
+      "used_events": 1,
+      "receipt_source": "operator board and same original SQLite ledger"
+    }
+  ],
+  "images_sha256": {
+    "native-contest.png": "610ed7dd56a2b00ac9ddc55555a62372c96b5cd5bc8638656d5d85d3dc4ea714",
+    "native-open.png": "1432bfd4c797fd15a621d23c4847641aa3e04dad4f70b47777eeac5ebf51b363",
+    "native-booked.png": "025f46739ec7d6a8d6f3ebe77656d0505c0849da4f7e25eade42e3c3340761ae",
+    "native-used.png": "6a8e9e1a3760178231d7598fab81cfec350e55e1f5089080cf09259eb74b200e"
+  }
+}

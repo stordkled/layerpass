@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eceee9">
+  <meta name="robots" content="noindex,nofollow">
+  <title>LayerPass · 3D Printer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+    <path fill="#183a32" d="M17 1 33 9 17 17 1 9Z"/>
+    <path fill="#338469" d="M1 13 17 21 33 13V18L17 26 1 18Z"/>
+    <path fill="#183a32" d="M1 21 17 29 33 21V26L17 34 1 26Z"/></svg>LayerPass</div>
+  <div class="toolbar">
+    <span id="mode" class="pill" role="status">Local</span>
+    <button id="language" class="ghost compact" lang="en" type="button">EN</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>画面の更新に JavaScript が必要です。JavaScript is required.</noscript>
+  <div class="notice" role="alert" id="notice" hidden></div>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="kicker"><span class="beacon"></span><span id="heroLabel">MAKER LAB / P1</span></div>
+      <h1 data-t="title">3Dプリンターの10分枠</h1>
+      <p data-t="hero">試し刷りや初層チェックに。必要な時間だけ、1枠ずつ。</p>
+    </div>
+    <img class="printer" src="/printer.svg" alt="" width="235" height="158">
+    <span class="heroStamp" aria-hidden="true">P1 / FDM</span>
+  </div>
+  <div class="layout">
+    <section class="schedule" aria-labelledby="scheduleHeading">
+      <div class="sectionHeading">
+        <div><div class="eyebrow" id="calendar">JST</div><h2 id="scheduleHeading" data-t="schedule">開始時刻を選ぶ</h2></div>
+        <button id="reload" class="ghost" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15"><path d="M17.5 9a7.4 7.4 0 1 0-1.9 6.2M17.5 3.5v5.7h-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-t="refresh">更新</span>
+        </button>
+      </div>
+      <div id="slots" class="slots" role="group" aria-labelledby="scheduleHeading"></div>
+      <div class="legend">
+        <span><i></i><span data-t="free">空き</span></span>
+        <span><i class="muted"></i><span data-t="busy">受付不可</span></span>
+        <span><i class="self"></i><span data-t="mine">自分の予約</span></span>
+      </div>
+      <p class="fine" id="advice"></p>
+      <section id="recentSection" class="recent" hidden>
+        <h3 data-t="recent">このブラウザの履歴</h3>
+        <div id="recent"></div>
+      </section>
+    </section>
+    <section id="desk" class="desk" tabindex="-1" aria-labelledby="deskHeading">
+      <div class="deskHead"><h2 id="deskHeading" data-t="summary">予約内容</h2><span class="unitTag">P1</span></div>
+      <div id="passWindow">
+        <div id="chosenDate" class="eyebrow">JST</div>
+        <div id="range" class="range">–</div>
+        <div class="line"><span data-t="rate">1枠・10分</span><strong id="price">–</strong></div>
+      </div>
+      <div class="perforation"></div>
+      <div id="legendMode"></div>
+      <div id="stateLine" role="status"></div>
+      <p id="description" class="support"></p>
+      <div id="timer" hidden><div class="line"><span data-t="left">仮押さえ残り</span><strong id="timeLeft"></strong></div><progress id="meter" max="180" value="180"></progress></div>
+      <div id="invoicePane" hidden>
+        <label for="invoice" data-t="invoice">受取ノードのテスト用請求書</label>
+        <img id="invoiceQr" alt="Fiber testnet invoice QR" decoding="async" width="300" height="300">
+        <p class="fine" id="qrError" data-t="qrUnavailable" hidden></p>
+        <p class="fine" data-t="qrNote"></p>
+        <textarea rows="3" id="invoice" readonly spellcheck="false"></textarea>
+        <button class="ghost full" id="copy" type="button" data-t="copy">請求書をコピー</button>
+      </div>
+      <div id="ticket" hidden><div class="eyebrow" data-t="single">受付用・1回限り</div><output id="code"></output><p id="eligibility"></p></div>
+      <p class="fine" id="hash" hidden></p>
+      <div class="actions">
+        <button class="primary" id="reserve" type="button" disabled data-t="hold">この枠を仮押さえ</button>
+        <button class="primary" id="pay" type="button" hidden data-t="pay">支払い成功を再現</button>
+        <button class="ghost full" id="check" type="button" hidden data-t="check">入金状況を照合</button>
+        <details id="lab" hidden>
+          <summary data-t="cases">未確定・期限切れを試す</summary>
+          <div class="simControls">
+            <button id="receive" class="ghost" type="button" data-t="receive">受取処理中</button>
+            <button id="outage" class="ghost" type="button" data-t="outage">照合不可</button>
+            <button id="expire" class="ghost" type="button" data-t="expire">期限切れ</button>
+          </div>
+        </details>
+        <button class="ghost full" id="another" type="button" hidden data-t="another">別の空き枠を見る</button>
+      </div>
+      <details id="events" hidden>
+        <summary data-t="audit">予約の記録</summary>
+        <div id="audit"></div>
+      </details>
+    </section>
+  </div>
+  <footer>
+    <details hidden id="proof">
+      <summary data-t="proof">公式テストネットでの事前検証を見る</summary>
+      <section>
+        <p data-t="qualifier">予約アプリとは別の、公式サイトでの送受信記録です。パスの発行には使えません。</p>
+        <div id="proofText"></div>
+        <a href="/field-check.json" target="_blank" rel="noopener noreferrer" data-t="record">検証記録（JSON）</a>
+      </section>
+    </details>
+    <span data-t="footer">LayerPass · 受付用パス</span>
+  </footer>
+</main>
+</body>
+</html>

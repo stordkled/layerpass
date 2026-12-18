@@ -1,0 +1,12 @@
+.local/
+*.sqlite*
+*.db
+__pycache__/
+*.py[co]
+.venv/
+node_modules/
+*.log
+*secret*
+*.env
+*.key
+.coverage

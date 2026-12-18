@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+A maker needs a few minutes to check the first layer.
+
+00:00:05.000 --> 00:00:10.000
+Two people want the same printer. Who gets the slot?
+
+00:00:10.000 --> 00:00:15.000
+LayerPass turns a ten-minute booking into a single-use desk pass.
+
+00:00:15.000 --> 00:00:20.000
+Two separate browsers request the same 02:10 slot.
+
+00:00:20.000 --> 00:00:25.000
+A gets the hold. B is blocked before any payment.
+
+00:00:25.000 --> 00:00:30.000
+The lab issues a Fiber invoice for one test CKB.
+
+00:00:30.000 --> 00:00:35.000
+We decoded the QR and matched it to the copied invoice.
+
+00:00:35.000 --> 00:00:40.000
+A separate Fiber client pays once. The merchant never sends funds.
+
+00:00:40.000 --> 00:00:45.000
+We observed Paid 277 ms after the request on this direct route.
+
+00:00:45.000 --> 00:00:50.000
+The app checks its own invoice before issuing the pass.
+
+00:00:50.000 --> 00:00:55.000
+The booking, receipt and single-use pass all match the same slot.
+
+00:00:55.000 --> 00:01:00.000
+The lab received one test CKB. This route charged no routing fee.
+
+00:01:00.000 --> 00:01:05.000
+The pass is paid, but an early check-in is refused.
+
+00:01:05.000 --> 00:01:10.000
+We waited for 02:10 JST. The waiting time is cut here.
+
+00:01:10.000 --> 00:01:15.000
+At 02:10 the desk accepts the original pass.
+
+00:01:15.000 --> 00:01:20.000
+A second try with that same pass is denied.
+
+00:01:20.000 --> 00:01:25.000
+One booking. One admission. Staff remain in control of the printer.
+
+00:01:25.000 --> 00:01:30.000
+Try the simulator or inspect the recorded run in the project files.

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eceee9">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Try a simulated shared-printer reservation in two visitor views. No funds, wallet or printer required.">
+  <title>LayerPass · Printer booking simulator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./practice-qr.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+    <path fill="#183a32" d="M17 1 33 9 17 17 1 9Z"/>
+    <path fill="#338469" d="M1 13 17 21 33 13V18L17 26 1 18Z"/>
+    <path fill="#183a32" d="M1 21 17 29 33 21V26L17 34 1 26Z"/></svg>LayerPass</div>
+  <div class="toolbar">
+    <span id="mode" class="pill" role="status">Simulator</span>
+    <button id="language" class="ghost compact" lang="ja" type="button">日本語</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to run the simulator. / 体験には JavaScript が必要です。</noscript>
+
+  <nav class="cases" aria-label="Use cases">
+    <button id="printerCase" type="button" aria-pressed="true" aria-controls="printerPanel">
+      <span data-t="printerName">3D printer</span><small data-t="printerBadge">Demo · 10 min</small></button>
+    <button id="toolsCase" type="button" aria-pressed="false" aria-controls="toolsPanel">
+      <span data-t="toolsName">Laser & booths</span><small data-t="toolsBadge">Preview · 15–30 min</small></button>
+    <button id="futureCase" type="button" aria-pressed="false" aria-controls="futurePanel">
+      <span data-t="futureName">Kiosk / GPU</span><small data-t="futureBadge">Roadmap</small></button>
+  </nav>
+  <div id="printerPanel">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="kicker"><span class="beacon"></span><span id="heroLabel">MAKER LAB / P1</span></div>
+      <h1 data-t="title">Ten minutes on the printer</h1>
+      <p data-t="hero">Reserve a supervised setup slot or check the first layer.</p>
+    </div>
+    <img class="printer" src="./printer.svg" alt="" width="235" height="158">
+    <span class="heroStamp" aria-hidden="true">P1 / FDM</span>
+  </div>
+  <nav class="films" aria-label="Evidence">
+    <a href="./watch.html" data-t="film">Watch the Testnet run</a>
+    <span data-t="filmCaption">A real Pudge payment and desk check-in.</span>
+  </nav>
+  <section class="practice" aria-label="Simulator">
+    <div class="switcher">
+      <span class="eyebrow" data-t="view">VISITOR</span>
+      <div id="visitors" role="group" aria-label="Visitors">
+        <button type="button" id="visitorA" aria-pressed="true" data-t="visitorA">Visitor A</button>
+        <button type="button" id="visitorB" aria-pressed="false" data-t="visitorB">Visitor B</button>
+      </div>
+    </div>
+    <p class="fine" id="hint" aria-live="polite"></p>
+    <button class="ghost compact" type="button" id="reset" data-t="reset">Reset demo</button>
+  </section>
+  <div class="layout">
+    <section class="schedule" aria-labelledby="scheduleHeading">
+      <div class="sectionHeading">
+        <div><div class="eyebrow" id="calendar">JST</div><h2 id="scheduleHeading" data-t="schedule">開始時刻を選ぶ</h2></div>
+        <button id="reload" class="ghost" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15"><path d="M17.5 9a7.4 7.4 0 1 0-1.9 6.2M17.5 3.5v5.7h-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-t="refresh">更新</span>
+        </button>
+      </div>
+      <div id="slots" class="slots" role="group" aria-labelledby="scheduleHeading"></div>
+      <div class="legend">
+        <span><i></i><span data-t="free">空き</span></span>
+        <span><i class="muted"></i><span data-t="busy">受付不可</span></span>
+        <span><i class="self"></i><span data-t="mine">自分の予約</span></span>
+      </div>
+      <p class="fine" id="advice"></p>
+      <section id="recentSection" class="recent" hidden>
+        <h3 data-t="recent">このブラウザの履歴</h3>
+        <div id="recent"></div>
+      </section>
+    </section>
+    <section id="desk" class="desk" tabindex="-1" aria-labelledby="deskHeading">
+      <div class="deskHead"><h2 id="deskHeading" data-t="summary">予約内容</h2><span class="unitTag">P1</span></div>
+      <div id="passWindow">
+        <div id="chosenDate" class="eyebrow">JST</div>
+        <div id="range" class="range">–</div>
+        <div class="line"><span data-t="rate">1枠・10分</span><strong id="price">–</strong></div>
+      </div>
+      <div class="perforation"></div>
+      <div id="stateLine" role="status"></div>
+      <p id="description" class="support"></p>
+      <div id="signals" hidden>
+        <div><span data-t="reservationLabel">Slot</span><strong id="bookingState"></strong></div>
+        <div><span data-t="receiveLabel">Receiver</span><strong id="receiverState"></strong></div>
+      </div>
+      <div class="notice" role="status" id="notice" hidden></div>
+      <div id="timer" hidden><div class="line"><span data-t="left">仮押さえ残り</span><strong id="timeLeft"></strong></div><progress id="meter" max="180" value="180"></progress></div>
+      <section id="mockInvoice" hidden aria-labelledby="invoiceLabel">
+        <div class="sampleHead"><strong id="invoiceLabel" data-t="practiceLabel">Practice · Non-payable</strong></div>
+        <div class="practiceGrid">
+          <canvas id="practiceCode" width="222" height="222" role="img" aria-label="Non-payable practice QR"></canvas>
+          <div>
+            <label class="rawLabel" for="invoiceText" data-t="practiceField">Sample invoice text</label>
+            <textarea id="invoiceText" rows="3" readonly autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+            <button type="button" class="ghost full" id="copyPractice" data-t="copyPractice">Copy sample invoice</button>
+          </div>
+        </div>
+        <p class="copyStatus" id="copyResult" aria-live="polite" role="status"></p>
+      </section>
+      <div id="ticket" hidden><div class="eyebrow" data-t="single">受付用・1回限り</div><output id="code"></output><p id="eligibility"></p></div>
+      <div class="actions">
+        <button class="primary" id="reserve" type="button" disabled data-t="hold">この枠を仮押さえ</button>
+        <button class="primary" id="pay" type="button" hidden data-t="pay">支払い成功を再現</button>
+        <button class="primary" type="button" id="admit" hidden data-t="admit">Simulate check-in</button>
+        <button class="ghost full" id="retryUsed" type="button" hidden data-t="retryUsed">Try to reuse the pass</button>
+        <button class="ghost full" id="check" type="button" hidden data-t="check">入金状況を照合</button>
+        <details id="lab" hidden>
+          <summary data-t="cases">未確定・期限切れを試す</summary>
+          <div class="simControls">
+            <button id="receive" class="ghost" type="button" data-t="receive">受取処理中</button>
+            <button id="outage" class="ghost" type="button" data-t="outage">照合不可</button>
+            <button id="expire" class="ghost" type="button" data-t="expire">期限切れ</button>
+          </div>
+        </details>
+        <button class="ghost full" id="another" type="button" hidden data-t="another">別の空き枠を見る</button>
+      </div>
+      <details id="events" hidden>
+        <summary data-t="audit">予約の記録</summary>
+        <div id="audit"></div>
+      </details>
+    </section>
+  </div>
+  </div>
+  <section id="toolsPanel" class="presetPanel" hidden aria-labelledby="toolsTitle">
+    <div class="hero">
+      <div><div class="kicker" data-t="toolsTag">DESK EXPANSION / CONCEPT</div>
+        <h1 id="toolsTitle" data-t="toolsTitle">Same desk, different slots.</h1>
+        <p data-t="toolsIntro">Proposed time blocks only. No bookings or payments are available here.</p></div>
+    </div>
+    <div class="previewCards">
+      <article><span class="unitTag" data-t="minutes15">15 min</span><h2 data-t="laserName">Laser setup</h2><p data-t="laserNote"></p></article>
+      <article><span class="unitTag" data-t="minutes20">20 min</span><h2 data-t="photoName">Photo booth</h2><p data-t="photoNote"></p></article>
+      <article><span class="unitTag" data-t="minutes30">30 min</span><h2 data-t="boothName">Recording booth</h2><p data-t="boothNote"></p></article>
+    </div>
+    <div class="returnRow"><button type="button" class="ghost" id="toolsBack" data-t="back">Back to printer</button>
+      <p class="fine" data-t="clockNote"></p></div>
+  </section>
+  <section id="futurePanel" class="presetPanel" hidden aria-labelledby="futureTitle">
+    <div class="hero">
+      <div><div class="kicker" data-t="futureTag">ROADMAP / NOT IMPLEMENTED</div>
+        <h1 id="futureTitle" data-t="futureTitle">Beyond the staffed desk</h1>
+        <p data-t="futureIntro"></p></div>
+    </div>
+    <div class="previewCards two">
+      <article><span class="unitTag">01</span><h2 data-t="kioskName"></h2><p data-t="kioskNote"></p></article>
+      <article><span class="unitTag">02</span><h2 data-t="gpuName"></h2><p data-t="gpuNote"></p></article>
+    </div>
+    <div class="returnRow"><button type="button" class="ghost" id="futureBack" data-t="back">Back to printer</button>
+      <p class="fine" data-t="clockNote"></p></div>
+  </section>
+  <footer>
+    <details id="proof">
+      <summary data-t="proof">How merchant checkout works</summary>
+      <section><p data-t="fiberFlow"></p><p data-t="mock"></p><p data-t="validation"></p></section>
+    </details>
+    <span data-t="foot">Staffed check-in</span>
+  </footer>
+</main>
+</body>
+</html>
